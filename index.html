@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>極簡精品咖啡選物 | 職人現烘咖啡豆 - 重新定義你的早晨時光</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="專為熱愛高品質咖啡的你設計。我們提供職人現烘精品咖啡豆，從 TA 痛點出發，解決你喝不到好咖啡的煩惱。嚴選豆源、專業烘焙，讓每一杯咖啡都成為享受。">
+    <meta name="keywords" content="精品咖啡, 現烘咖啡豆, 咖啡選物, 數位行銷, 文創電商">
+    
+    <!-- Google Analytics 4 (gtag.js) 預留位 -->
+    <!-- 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXX');
+    </script>
+    -->
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #6F4E37; /* 溫潤棕 */
+            --bg-color: #F5F5DC;      /* 米白 */
+            --text-color: #3E2723;
+            --accent-color: #D7CCC8;
+            --white: #FFFFFF;
+            --gray: #9E9E9E;
+            --soft-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 25px;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active {
+            font-weight: 700;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+        }
+
+        /* Page Management */
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 75vh;
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1920') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            font-weight: 300;
+        }
+
+        /* CTA Button */
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 16px 45px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(111, 78, 55, 0.3);
+            font-size: 1rem;
+        }
+
+        .cta-btn:hover {
+            background-color: #5D4037;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(111, 78, 55, 0.4);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 5%;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        /* Product Cards */
+        .card {
+            background: var(--white);
+            padding: 0;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--soft-shadow);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-img-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .product-img {
+            transform: scale(1.1);
+        }
+
+        .price {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .flavor-tag {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .feature-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-right: 20px;
+            border: 2px solid var(--accent-color);
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 25px 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 5% 40px;
+        }
+
+        .social-links a {
+            color: var(--white);
+            margin: 0 15px;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .hero { height: 60vh; }
+            .container { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="showPage('home')">COFFEE VIBE.</div>
+        <div class="nav-links">
+            <a id="nav-home" onclick="showPage('home')" class="active">品牌首頁</a>
+            <a id="nav-shop" onclick="showPage('shop')">精品選物</a>
+            <a href="#faq">常見問題</a>
+        </div>
+    </nav>
+
+    <!-- --------------------------------- -->
+    <!-- Home Page Section -->
+    <!-- --------------------------------- -->
+    <div id="home" class="page active">
+        <header class="hero">
+            <h1>喚醒靈魂的職人精品咖啡</h1>
+            <p>每一顆咖啡豆都承載著大地的氣息與烘焙師的堅持，讓忙碌的生活從這一杯開始慢下來。</p>
+            <button class="cta-btn" onclick="showPage('shop')">探索精品風味</button>
+        </header>
+
+        <main class="container">
+            <!-- TA Pain Points (SEO H2) -->
+            <section id="pain">
+                <h2>為什麼你值得更好的咖啡？</h2>
+                <div class="grid">
+                    <div class="card" style="padding: 30px;">
+                        <h3 style="margin-bottom: 15px;">❌ 厭倦連鎖店的焦苦感？</h3>
+                        <p>過度烘焙會掩蓋咖啡豆原有的花果香。我們強調精準控溫，還原產地原始風味。</p>
+                    </div>
+                    <div class="card" style="padding: 30px;">
+                        <h3 style="margin-bottom: 15px;">❌ 咖啡總是不夠新鮮？</h3>
+                        <p>超市豆存放過久香氣會流失。我們堅持「接單後烘焙」，確保交付時處於最佳賞味期。</p>
+                    </div>
+                    <div class="card" style="padding: 30px;">
+                        <h3 style="margin-bottom: 15px;">❌ 追求更簡單的儀式？</h3>
+                        <p>無論是辦公室還是居家，高品質的選物讓您只需簡單沖煮，即可享受頂級口感。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section style="margin-top: 120px;">
+                <h2>職人烘焙的品質堅持</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=200" alt="職人烘焙圖">
+                        <div>
+                            <strong>新鮮現烘</strong>
+                            <p>48 小時內完成烘焙與包裝，鎖住最初的香醇。</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&q=80&w=200" alt="咖啡產地圖">
+                        <div>
+                            <strong>SCA 級精品豆</strong>
+                            <p>100% 阿拉比卡，嚴選全球高海拔產區頂級生豆。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- --------------------------------- -->
+    <!-- Shop Page Section -->
+    <!-- --------------------------------- -->
+    <div id="shop" class="page">
+        <section class="container">
+            <h2>所有精品咖啡豆</h2>
+            <p style="text-align: center; margin-bottom: 60px; color: var(--gray);">每一款圖片均為實物示意，讓您挑選最契合心情的風味</p>
+            
+            <div class="grid">
+                <!-- Product 1 -->
+                <article class="card">
+                    <div class="product-img-container">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&q=80&w=600" 
+                             alt="衣索比亞 西達摩精品豆" 
+                             class="product-img"
+                             onerror="this.src='https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600'">
+                    </div>
+                    <div class="card-content">
+                        <h3>衣索比亞 西達摩</h3>
+                        <p class="flavor-tag">風味：檸檬、花香、蜂蜜感</p>
+                        <p class="price">NT$ 450</p>
+                        <button class="cta-btn" style="padding: 12px 30px; width: 100%; border-radius: 8px;" onclick="addToCart('衣索比亞 西達摩')">加入購物車</button>
+                    </div>
+                </article>
+
+                <!-- Product 2 -->
+                <article class="card">
+                    <div class="product-img-container">
+                        <img src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&q=80&w=600" 
+                             alt="哥倫比亞 聖奧古斯丁精品豆" 
+                             class="product-img"
+                             onerror="this.src='https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600'">
+                    </div>
+                    <div class="card-content">
+                        <h3>哥倫比亞 聖奧古斯丁</h3>
+                        <p class="flavor-tag">風味：黑巧克力、焦糖、胡桃</p>
+                        <p class="price">NT$ 420</p>
+                        <button class="cta-btn" style="padding: 12px 30px; width: 100%; border-radius: 8px;" onclick="addToCart('哥倫比亞 聖奧古斯丁')">加入購物車</button>
+                    </div>
+                </article>
+
+                <!-- Product 3 -->
+                <article class="card">
+                    <div class="product-img-container">
+                        <img src="https://images.unsplash.com/photo-1497933322477-911ef0562663?auto=format&fit=crop&q=80&w=600" 
+                             alt="肯亞 AA 頂級精品豆" 
+                             class="product-img"
+                             onerror="this.src='https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600'">
+                    </div>
+                    <div class="card-content">
+                        <h3>肯亞 AA 頂級</h3>
+                        <p class="flavor-tag">風味：烏梅、小紅莓、厚實果感</p>
+                        <p class="price">NT$ 520</p>
+                        <button class="cta-btn" style="padding: 12px 30px; width: 100%; border-radius: 8px;" onclick="addToCart('肯亞 AA 頂級')">加入購物車</button>
+                    </div>
+                </article>
+
+                <!-- Product 4 -->
+                <article class="card">
+                    <div class="product-img-container">
+                        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=600" 
+                             alt="中南美洲 經典配方豆" 
+                             class="product-img"
+                             onerror="this.src='https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600'">
+                    </div>
+                    <div class="card-content">
+                        <h3>中南美洲 經典配方</h3>
+                        <p class="flavor-tag">風味：均衡酸質、堅果餘韻、滑順</p>
+                        <p class="price">NT$ 380</p>
+                        <button class="cta-btn" style="padding: 12px 30px; width: 100%; border-radius: 8px;" onclick="addToCart('中南美洲 經典配方')">加入購物車</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <!-- FAQ Section (Shared) -->
+    <section id="faq" class="container">
+        <div class="faq-container">
+            <h2>常見問題 FAQ</h2>
+            <div class="faq-item">
+                <div class="faq-question">訂購後多久可以收到咖啡豆？ <span>+</span></div>
+                <div class="faq-answer">由於我們堅持接單後現烘，通常會在訂購後 2-3 個工作天內出貨，確保您收到的是最新鮮的香氣。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">精品咖啡豆該如何保存？ <span>+</span></div>
+                <div class="faq-answer">請放置於陰涼乾燥處，避免陽光直射。我們的包裝袋附有單向排氣閥，建議在開封後一個月內飲用完畢以獲得最佳風味。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">是否有代磨粉服務？ <span>+</span></div>
+                <div class="faq-answer">有的！下單時請於備註欄註明您的沖煮方式（如：手沖、法壓壺、摩卡壺），我們將為您調整適當的研磨粗細。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#">FB: Coffee Vibe</a> | <a href="#">IG: @coffee_vibe</a> | <a href="#">LINE: @coffeevibe</a>
+        </div>
+        <p style="margin: 20px 0;">地址：台北市文創數位區咖啡街 88 號</p>
+        <p>客服專線：(02) 2345-6789</p>
+        <p style="margin-top: 40px; font-size: 0.8rem; opacity: 0.6;">&copy; 2024 COFFEE VIBE. All Rights Reserved. 學術專案展示用。</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 分頁切換功能
+        function showPage(pageId) {
+            // 切換 active class
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // 更新導覽連結狀態
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            if (document.getElementById('nav-' + pageId)) {
+                document.getElementById('nav-' + pageId).classList.add('active');
+            }
+            
+            // 捲動回頂部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 購物功能
+        function addToCart(productName) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.5); display: flex; align-items: center;
+                justify-content: center; z-index: 10000; animation: fadeIn 0.3s;
+            `;
+            modal.innerHTML = `
+                <div style="background: white; padding: 40px; border-radius: 15px; text-align: center; max-width: 400px; width: 90%;">
+                    <div style="color: #4CAF50; font-size: 3rem; margin-bottom: 15px;">✓</div>
+                    <h3 style="color: #6F4E37; margin-bottom: 10px;">已成功加入購物車</h3>
+                    <p>【${productName}】</p>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 10px;">職人風味即將送達您的手中。</p>
+                    <button onclick="this.closest('div').parentElement.remove()" style="margin-top: 25px; padding: 12px 35px; 
+                            background: #6F4E37; color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: 700;">好的</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // FAQ 互動邏輯
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+                const span = question.querySelector('span');
+                span.textContent = item.classList.contains('active') ? '−' : '+';
+            });
+        });
+
+        // 監控滾動以觸發動畫 (選配)
+        window.addEventListener('scroll', () => {
+            // 可在此加入 GA4 自定義捲動事件紀錄
+        });
+    </script>
+</body>
+</html>
